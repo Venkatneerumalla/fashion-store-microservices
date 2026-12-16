@@ -1,17 +1,15 @@
-# Fashion Store: Monolith to Microservices
+# Fashion Store Microservices
 
-A 10-day learning project that takes an existing monolithic fashion store and rebuilds it as microservices, using Spring Boot, Kafka, Redis, Resilience4j, Docker and Kubernetes.
+Migrating a Spring Boot + Angular monolith to microservices.
+The original application is kept in `legacy-monolith/` for reference.
 
-## Structure
+## Target architecture
+API Gateway, Auth, Product, Order, Inventory, Payment and Notification services,
+using Redis, a Kafka Saga, Zipkin, Prometheus, Grafana, ELK and Kubernetes.
 
-- `legacy-monolith/` - the original monolith (Angular + Spring Boot + MySQL), kept unchanged as a reference
-- Microservices will be added here day by day
-
-## Credit
-
-`legacy-monolith/` comes from this project: https://github.com/Venkatneerumalla/fashion-store-microservices 
-I did not write it. I am using it as the starting point for learning.
-
-## Plan
-
-See the project day plan: Day 1 setup, Day 2 auth and gateway, Day 3 product and Redis, Day 4 order and Resilience4j, Day 5-6 Kafka saga, Day 7-8 observability, Day 9 Kubernetes, Day 10 documentation.
+## Run locally
+1. `docker compose -f infra/docker-compose.yml up -d`
+2. In `legacy-monolith/backend/ecommerce`: `.\mvnw spring-boot:run`
+3. In `legacy-monolith/frontend/ecommerce`: `npm.cmd ci`, then `npm.cmd start`
+4. First run only, after the backend has created the tables:
+   `Get-Content infra/seed/seed.sql | docker exec -i fs-mysql mysql -uroot -proot ecommerce-db`
