@@ -31,13 +31,15 @@ public class RouteConfig {
     RouteLocator routes(RouteLocatorBuilder builder,
                         RedisRateLimiter authRateLimiter,
                         KeyResolver ipKeyResolver,
-                        @Value("${app.services.auth-url}") String authUrl) {
+                        @Value("${app.services.auth-url}") String authUrl,
+                        @Value("${app.services.monolith-url}") String monolithUrl) {
         return builder.routes()
                 .route("auth-service", r -> r.path("/auth/**")
                         .filters(f -> f.requestRateLimiter(c -> c
                                 .setRateLimiter(authRateLimiter)
                                 .setKeyResolver(ipKeyResolver)))
                         .uri(authUrl))
+                .route("legacy-monolith", r -> r.path("/api/**").uri(monolithUrl))
                 .build();
     }
 }
