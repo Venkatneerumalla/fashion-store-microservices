@@ -5,6 +5,8 @@ import { ProductDetailsComponent } from './components/product-details/product-de
 import { CartDetailsComponent } from './components/cart-details/cart-details.component';
 import { CheckoutComponent } from './components/checkout/checkout.component';
 import { SliderComponent } from './components/slider/slider.component';
+import { LoginComponent } from './components/login/login.component';
+import { authGuard } from './services/auth.guard';
 
 const routes: Routes = [
   { path: 'products', component: ProductListComponent },
@@ -13,7 +15,8 @@ const routes: Routes = [
   { path: 'search/:keyword', component: ProductListComponent },
   { path: 'products/:id', component: ProductDetailsComponent },
   { path: 'cart-details', component: CartDetailsComponent },
-  { path: 'checkout', component: CheckoutComponent },
+  { path: 'checkout', component: CheckoutComponent, canActivate: [authGuard] },
+  { path: 'login', component: LoginComponent },
   { path: '', component: SliderComponent },
 ];
 

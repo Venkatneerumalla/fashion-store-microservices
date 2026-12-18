@@ -1,0 +1,4 @@
+<li class="nav-item me-3">
+  <a *ngIf="!(auth.loggedIn | async)" routerLink="/login" class="nav-link">Login</a>
+  <a *ngIf="auth.loggedIn | async" href="#" class="nav-link" (click)="$event.preventDefault(); logout()">Logout</a>
+</li>
