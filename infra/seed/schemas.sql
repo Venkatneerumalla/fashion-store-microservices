@@ -2,3 +2,7 @@ CREATE DATABASE IF NOT EXISTS auth_db;
 CREATE USER IF NOT EXISTS 'auth_user'@'%' IDENTIFIED BY 'auth_pass';
 GRANT ALL ON auth_db.* TO 'auth_user'@'%';
 FLUSH PRIVILEGES;
+CREATE DATABASE IF NOT EXISTS product_db;
+CREATE USER IF NOT EXISTS 'product_user'@'%' IDENTIFIED BY 'product_pass';
+GRANT ALL ON product_db.* TO 'product_user'@'%';
+FLUSH PRIVILEGES;
