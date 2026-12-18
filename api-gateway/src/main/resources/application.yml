@@ -1,0 +1,21 @@
+server:
+  port: 8000
+
+spring:
+  application:
+    name: api-gateway
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://localhost:8091/.well-known/jwks.json
+
+app:
+  services:
+    auth-url: http://localhost:8091
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
