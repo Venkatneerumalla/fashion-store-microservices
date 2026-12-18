@@ -9,6 +9,11 @@ services:
     ports: ["3307:3306"]
     volumes:
       - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
   redis:
     image: redis:7.4-alpine
     container_name: fs-redis
@@ -30,5 +35,30 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       KAFKA_HEAP_OPTS: -Xms256m -Xmx512m
+  auth-service:
+    build: ../auth-service
+    container_name: fs-auth-service
+    ports: ["8091:8091"]
+    environment:
+      DB_URL: "jdbc:mysql://mysql:3306/auth_db?allowPublicKeyRetrieval=true&useSSL=false"
+      DB_USER: auth_user
+      DB_PASSWORD: auth_pass
+    depends_on:
+      mysql:
+        condition: service_healthy
+  api-gateway:
+    build: ../api-gateway
+    container_name: fs-api-gateway
+    ports: ["8000:8000"]
+    environment:
+      REDIS_HOST: redis
+      AUTH_URL: http://auth-service:8091
+      JWKS_URI: http://auth-service:8091/.well-known/jwks.json
+      MONOLITH_URL: http://host.docker.internal:8085
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - redis
+      - auth-service
 volumes:
   mysql-data:
