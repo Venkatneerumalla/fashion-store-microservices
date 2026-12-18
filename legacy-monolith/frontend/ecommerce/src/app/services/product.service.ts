@@ -8,14 +8,14 @@ import { ProductCategory } from '../common/product-category';
   providedIn: 'root',
 })
 export class ProductService {
-  baseUrl = 'http://localhost:8080/api/products';
-  categoryUrl = 'http://localhost:8080/api/product-category';
+  baseUrl = '/api/products';
+  categoryUrl = '/api/product-category';
 
   constructor(private http: HttpClient) {}
 
   getProductList(theCategoryId: number) {
     let searchUrl =
-      'http://localhost:8080/api/products/search/findByCategoryId?id=' +
+      '/api/products/search/findByCategoryId?id=' +
       theCategoryId;
     return this.http
       .get<GetResponseProducts>(searchUrl)
@@ -29,7 +29,7 @@ export class ProductService {
   }
   searchProducts(theKeyword: string) {
     let searchProductsUrl =
-      'http://localhost:8080/api/products/search/findByNameContaining?name=' +
+      '/api/products/search/findByNameContaining?name=' +
       theKeyword;
     return this.http
       .get<GetResponseProducts>(searchProductsUrl)
@@ -38,7 +38,7 @@ export class ProductService {
 
   getProduct(theProductId: number) {
     let productDetailsUrl =
-      'http://localhost:8080/api/products/' + theProductId;
+      '/api/products/' + theProductId;
     return this.http.get<Product>(productDetailsUrl);
   }
 }
