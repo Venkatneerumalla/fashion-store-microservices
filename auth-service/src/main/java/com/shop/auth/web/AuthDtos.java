@@ -14,6 +14,14 @@ public final class AuthDtos {
             @NotBlank @Size(min = 8, max = 72) String password) {
     }
 
+    public record LoginRequest(
+            @NotBlank @Email String email,
+            @NotBlank String password) {
+    }
+
     public record UserResponse(Long id, String email, String role) {
+    }
+
+    public record TokenResponse(String accessToken, String tokenType, long expiresIn) {
     }
 }

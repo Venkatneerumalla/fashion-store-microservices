@@ -21,7 +21,8 @@ public class SecurityConfig {
         http.csrf(csrf -> csrf.disable())
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(a -> a
-                .requestMatchers("/auth/**", "/error", "/actuator/health/**", "/actuator/info").permitAll()
+                .requestMatchers("/auth/**", "/.well-known/**", "/error",
+                        "/actuator/health/**", "/actuator/info").permitAll()
                 .anyRequest().authenticated());
         return http.build();
     }

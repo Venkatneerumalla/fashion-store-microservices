@@ -32,4 +32,14 @@ public class AuthService {
             throw new EmailAlreadyUsedException(normalized);   // two requests raced past the check
         }
     }
+
+    @Transactional(readOnly = true)
+    public User authenticate(String email, String rawPassword) {
+        String normalized = email.trim().toLowerCase();
+        User user = users.findByEmail(normalized).orElseThrow(InvalidCredentialsException::new);
+        if (!encoder.matches(rawPassword, user.getPasswordHash())) {
+            throw new InvalidCredentialsException();   // same error for unknown email and wrong password
+        }
+        return user;
+    }
 }
