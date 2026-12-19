@@ -32,6 +32,7 @@ public class RouteConfig {
                         RedisRateLimiter authRateLimiter,
                         KeyResolver ipKeyResolver,
                         @Value("${app.services.auth-url}") String authUrl,
+                        @Value("${app.services.product-url}") String productUrl,
                         @Value("${app.services.monolith-url}") String monolithUrl) {
         return builder.routes()
                 .route("auth-service", r -> r.path("/auth/**")
@@ -39,6 +40,10 @@ public class RouteConfig {
                                 .setRateLimiter(authRateLimiter)
                                 .setKeyResolver(ipKeyResolver)))
                         .uri(authUrl))
+                // Catalog moved out of the monolith. These routes must come before the /api/** catch-all.
+                .route("product-service", r -> r
+                        .path("/api/products/**", "/api/products", "/api/product-category/**", "/api/product-category")
+                        .uri(productUrl))
                 .route("legacy-monolith", r -> r.path("/api/**").uri(monolithUrl))
                 .build();
     }

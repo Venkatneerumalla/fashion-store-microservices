@@ -46,6 +46,20 @@ services:
     depends_on:
       mysql:
         condition: service_healthy
+  product-service:
+    build: ../product-service
+    container_name: fs-product-service
+    ports: ["8092:8092"]
+    environment:
+      DB_URL: "jdbc:mysql://mysql:3306/product_db?allowPublicKeyRetrieval=true&useSSL=false"
+      DB_USER: product_user
+      DB_PASSWORD: product_pass
+      REDIS_HOST: redis
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
   api-gateway:
     build: ../api-gateway
     container_name: fs-api-gateway
@@ -54,11 +68,13 @@ services:
       REDIS_HOST: redis
       AUTH_URL: http://auth-service:8091
       JWKS_URI: http://auth-service:8091/.well-known/jwks.json
+      PRODUCT_URL: http://product-service:8092
       MONOLITH_URL: http://host.docker.internal:8085
     extra_hosts:
       - "host.docker.internal:host-gateway"
     depends_on:
       - redis
       - auth-service
+      - product-service
 volumes:
   mysql-data:

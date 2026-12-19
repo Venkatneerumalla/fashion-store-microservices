@@ -10,9 +10,9 @@ import { Purchase } from '../common/purchase';
   providedIn: 'root',
 })
 export class CheckoutService {
-  countriesUrl = 'http://localhost:8080/api/countries';
-  statesUrl = 'http://localhost:8080/api/states';
-  purchasseUrl = 'http://localhost:8080/api/checkout/purchase';
+  countriesUrl = '/api/countries';
+  statesUrl = '/api/states';
+  purchasseUrl = '/api/checkout/purchase';
 
   constructor(private httpClient: HttpClient) {}
 
