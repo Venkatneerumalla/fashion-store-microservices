@@ -19,6 +19,7 @@ app:
     auth-url: ${AUTH_URL:http://localhost:8091}
     monolith-url: ${MONOLITH_URL:http://localhost:8085}
     product-url: ${PRODUCT_URL:http://localhost:8092}
+    order-url: ${ORDER_URL:http://localhost:8093}
 
 management:
   endpoints:

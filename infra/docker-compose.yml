@@ -60,6 +60,20 @@ services:
         condition: service_healthy
       redis:
         condition: service_started
+  order-service:
+    build: ../order-service
+    container_name: fs-order-service
+    ports: ["8093:8093"]
+    environment:
+      DB_URL: "jdbc:mysql://mysql:3306/order_db?allowPublicKeyRetrieval=true&useSSL=false"
+      DB_USER: order_user
+      DB_PASSWORD: order_pass
+      PRODUCT_URL: http://product-service:8092
+    depends_on:
+      mysql:
+        condition: service_healthy
+      product-service:
+        condition: service_started
   api-gateway:
     build: ../api-gateway
     container_name: fs-api-gateway
@@ -69,6 +83,7 @@ services:
       AUTH_URL: http://auth-service:8091
       JWKS_URI: http://auth-service:8091/.well-known/jwks.json
       PRODUCT_URL: http://product-service:8092
+      ORDER_URL: http://order-service:8093
       MONOLITH_URL: http://host.docker.internal:8085
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -76,5 +91,6 @@ services:
       - redis
       - auth-service
       - product-service
+      - order-service
 volumes:
   mysql-data:
