@@ -1,0 +1,22 @@
+server:
+  port: 8094
+
+spring:
+  application:
+    name: inventory-service
+  datasource:
+    url: "${DB_URL:jdbc:mysql://localhost:3307/inventory_db?allowPublicKeyRetrieval=true&useSSL=false}"
+    username: ${DB_USER:inventory_user}
+    password: ${DB_PASSWORD:inventory_pass}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
