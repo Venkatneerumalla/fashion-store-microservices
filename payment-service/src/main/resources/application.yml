@@ -1,0 +1,49 @@
+server:
+  port: 8095
+
+spring:
+  application:
+    name: payment-service
+  datasource:
+    url: "${DB_URL:jdbc:mysql://localhost:3307/payment_db?allowPublicKeyRetrieval=true&useSSL=false}"
+    username: ${DB_USER:payment_user}
+    password: ${DB_PASSWORD:payment_pass}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    producer:
+      acks: all
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      properties:
+        enable.idempotence: true
+        max.in.flight.requests.per.connection: 5
+        delivery.timeout.ms: 30000
+        request.timeout.ms: 10000
+        linger.ms: 5
+        max.block.ms: 5000
+    consumer:
+      group-id: payment-service
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    listener:
+      ack-mode: record
+
+app:
+  payment:
+    # Failure switch for testing: when true, every payment is declined.
+    force-failure: ${PAYMENT_FORCE_FAILURE:false}
+  outbox:
+    poll-interval-ms: 1000
+    batch-size: 50
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
