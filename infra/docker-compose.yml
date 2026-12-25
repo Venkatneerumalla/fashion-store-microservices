@@ -69,10 +69,27 @@ services:
       DB_USER: order_user
       DB_PASSWORD: order_pass
       PRODUCT_URL: http://product-service:8092
+      KAFKA_BOOTSTRAP: kafka:29092
     depends_on:
       mysql:
         condition: service_healthy
       product-service:
+        condition: service_started
+      kafka:
+        condition: service_started
+  inventory-service:
+    build: ../inventory-service
+    container_name: fs-inventory-service
+    ports: ["8094:8094"]
+    environment:
+      DB_URL: "jdbc:mysql://mysql:3306/inventory_db?allowPublicKeyRetrieval=true&useSSL=false"
+      DB_USER: inventory_user
+      DB_PASSWORD: inventory_pass
+      KAFKA_BOOTSTRAP: kafka:29092
+    depends_on:
+      mysql:
+        condition: service_healthy
+      kafka:
         condition: service_started
   api-gateway:
     build: ../api-gateway

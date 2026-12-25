@@ -12,6 +12,19 @@ spring:
     hibernate:
       ddl-auto: update
     open-in-view: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    producer:
+      acks: all
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      properties:
+        enable.idempotence: true
+        max.in.flight.requests.per.connection: 5
+        delivery.timeout.ms: 30000
+        request.timeout.ms: 10000
+        linger.ms: 5
+        max.block.ms: 5000
   cloud:
     openfeign:
       client:
@@ -23,6 +36,9 @@ spring:
 app:
   services:
     product-url: ${PRODUCT_URL:http://localhost:8092}
+  outbox:
+    poll-interval-ms: 1000
+    batch-size: 50
 
 resilience4j:
   retry:

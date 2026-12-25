@@ -8,6 +8,7 @@ import com.shop.order.domain.OrderStatus;
 import com.shop.order.dto.CheckoutDtos.AddressDto;
 import com.shop.order.dto.CheckoutDtos.CheckoutRequest;
 import com.shop.order.dto.CheckoutDtos.CheckoutResponse;
+import com.shop.order.outbox.OutboxService;
 import com.shop.order.repository.CustomerRepository;
 import com.shop.order.repository.OrderRepository;
 import lombok.RequiredArgsConstructor;
@@ -24,6 +25,7 @@ public class OrderWriter {
 
     private final OrderRepository orders;
     private final CustomerRepository customers;
+    private final OutboxService outbox;
 
     @Transactional
     public CheckoutResponse placeOrder(CheckoutRequest request, List<PricedItem> pricedItems) {
@@ -57,7 +59,9 @@ public class OrderWriter {
         order.setTotalQuantity(totalQuantity);
         order.setTotalPrice(totalPrice);
 
-        return CheckoutResponse.from(orders.save(order));
+        Order saved = orders.save(order);
+        outbox.recordOrderCreated(saved);   // same transaction: the order and its event are saved together
+        return CheckoutResponse.from(saved);
     }
 
     private Address toAddress(AddressDto dto) {
