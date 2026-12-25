@@ -45,6 +45,9 @@ public class Order {
     @Column(nullable = false, length = 20)
     private OrderStatus status;
 
+    @Column(name = "cancellation_reason", length = 100)
+    private String cancellationReason;
+
     @Column(name = "total_quantity", nullable = false)
     private int totalQuantity;
 
