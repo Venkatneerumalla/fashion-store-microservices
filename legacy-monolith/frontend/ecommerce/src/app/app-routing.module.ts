@@ -7,6 +7,7 @@ import { CheckoutComponent } from './components/checkout/checkout.component';
 import { SliderComponent } from './components/slider/slider.component';
 import { LoginComponent } from './components/login/login.component';
 import { authGuard } from './services/auth.guard';
+import { OrderStatusComponent } from './components/order-status/order-status.component';
 
 const routes: Routes = [
   { path: 'products', component: ProductListComponent },
@@ -17,6 +18,7 @@ const routes: Routes = [
   { path: 'cart-details', component: CartDetailsComponent },
   { path: 'checkout', component: CheckoutComponent, canActivate: [authGuard] },
   { path: 'login', component: LoginComponent },
+  { path: 'order-status/:trackingNumber', component: OrderStatusComponent, canActivate: [authGuard] },
   { path: '', component: SliderComponent },
 ];
 

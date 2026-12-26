@@ -193,11 +193,12 @@ export class CheckoutComponent {
 
     //call rest api
     this.checkoutService.placeOrder(purchase).subscribe((data) => {
-      alert(
+      console.log(
         'Order Placed Successfully: Payment Mode: COD' +
           data.orderTrackingNumber
       );
       this.resetCart();
+      this.router.navigateByUrl('/order-status/' + data.orderTrackingNumber);
     });
   }
 
@@ -209,7 +210,7 @@ export class CheckoutComponent {
 
     this.storage.clear();
 
-    this.router.navigateByUrl('/product');
+    // the caller decides where to go next
   }
 
   getStates(formGroupName: string) {

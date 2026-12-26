@@ -13,11 +13,16 @@ export class CheckoutService {
   countriesUrl = '/api/countries';
   statesUrl = '/api/states';
   purchasseUrl = '/api/checkout/purchase';
+  statusUrl = '/api/checkout/status/';
 
   constructor(private httpClient: HttpClient) {}
 
   placeOrder(purchase: Purchase) {
     return this.httpClient.post<Purchase>(this.purchasseUrl, purchase);
+  }
+
+  getOrderStatus(trackingNumber: string) {
+    return this.httpClient.get<OrderStatus>(this.statusUrl + trackingNumber);
   }
 
   getCountries() {
@@ -44,4 +49,11 @@ interface GetResponseStates {
   _embedded: {
     states: State[];
   };
+}
+
+export interface OrderStatus {
+  orderTrackingNumber: string;
+  status: string;
+  cancellationReason: string | null;
+  totalPrice: number;
 }
