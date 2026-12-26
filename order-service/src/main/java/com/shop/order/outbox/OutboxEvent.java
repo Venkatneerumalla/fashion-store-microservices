@@ -40,6 +40,18 @@ public class OutboxEvent {
     @Column(name = "published_at")
     private Instant publishedAt;
 
+    @Column(name = "trace_id", length = 32)
+    private String traceId;
+
+    @Column(name = "span_id", length = 16)
+    private String spanId;
+
+    public OutboxEvent withTrace(String traceId, String spanId) {
+        this.traceId = traceId;
+        this.spanId = spanId;
+        return this;
+    }
+
     public OutboxEvent(String id, String aggregateId, String eventType, String topic, String payload) {
         this.id = id;
         this.aggregateId = aggregateId;
