@@ -1,5 +1,6 @@
 package com.shop.payment.config;
 
+import org.apache.kafka.common.TopicPartition;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.kafka.core.KafkaTemplate;
@@ -17,6 +18,6 @@ public class KafkaErrorConfig {
         backOff.setInitialInterval(1000);
         backOff.setMultiplier(2.0);
         backOff.setMaxInterval(8000);
-        return new DefaultErrorHandler(new DeadLetterPublishingRecoverer(template), backOff);
+        return new DefaultErrorHandler(new DeadLetterPublishingRecoverer(template, (rec, ex) -> new TopicPartition(rec.topic() + ".DLT", rec.partition())), backOff);
     }
 }
