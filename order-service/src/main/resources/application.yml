@@ -25,6 +25,14 @@ spring:
         request.timeout.ms: 10000
         linger.ms: 5
         max.block.ms: 5000
+    consumer:
+      group-id: order-service
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    listener:
+      ack-mode: record
   cloud:
     openfeign:
       client:

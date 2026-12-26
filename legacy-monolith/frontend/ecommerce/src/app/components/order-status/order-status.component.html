@@ -1,0 +1,28 @@
+<div class="container mt-4" style="max-width: 560px">
+  <h3>Order status</h3>
+  <p class="text-muted small">Tracking number: {{ trackingNumber }}</p>
+
+  <div *ngIf="pending" class="alert alert-info">
+    <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+    Processing your order. This takes a few seconds...
+  </div>
+
+  <div *ngIf="error && pending" class="text-warning small mb-2">{{ error }}</div>
+
+  <div *ngIf="status?.status === 'CONFIRMED'" class="alert alert-success">
+    <strong>Your order is confirmed.</strong> Thank you for shopping with us.
+  </div>
+
+  <div *ngIf="status?.status === 'CANCELLED'" class="alert alert-danger">
+    <strong>Your order was cancelled.</strong>
+    <div>{{ reason }}</div>
+  </div>
+
+  <div *ngIf="gaveUp" class="alert alert-warning">
+    The order is still being processed. Check back in a minute.
+  </div>
+
+  <p *ngIf="status">Total: {{ status.totalPrice | currency: "INR" }}</p>
+
+  <a routerLink="/products" class="btn btn-primary">Continue shopping</a>
+</div>

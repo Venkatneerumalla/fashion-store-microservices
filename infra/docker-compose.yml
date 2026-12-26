@@ -91,6 +91,35 @@ services:
         condition: service_healthy
       kafka:
         condition: service_started
+  payment-service:
+    build: ../payment-service
+    container_name: fs-payment-service
+    ports: ["8095:8095"]
+    environment:
+      DB_URL: "jdbc:mysql://mysql:3306/payment_db?allowPublicKeyRetrieval=true&useSSL=false"
+      DB_USER: payment_user
+      DB_PASSWORD: payment_pass
+      KAFKA_BOOTSTRAP: kafka:29092
+      PAYMENT_FORCE_FAILURE: "false"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+  notification-service:
+    build: ../notification-service
+    container_name: fs-notification-service
+    ports: ["8096:8096"]
+    environment:
+      DB_URL: "jdbc:mysql://mysql:3306/notification_db?allowPublicKeyRetrieval=true&useSSL=false"
+      DB_USER: notification_user
+      DB_PASSWORD: notification_pass
+      KAFKA_BOOTSTRAP: kafka:29092
+    depends_on:
+      mysql:
+        condition: service_healthy
+      kafka:
+        condition: service_started
   api-gateway:
     build: ../api-gateway
     container_name: fs-api-gateway

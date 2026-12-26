@@ -19,9 +19,10 @@ import { SliderComponent } from './components/slider/slider.component';
 import { LoginComponent } from './components/login/login.component';
 import { AuthStatusComponent } from './components/auth-status/auth-status.component';
 import { AuthInterceptor } from './services/auth.interceptor';
+import { OrderStatusComponent } from './components/order-status/order-status.component';
 
 @NgModule({
-  declarations: [AppComponent, ProductListComponent, ProductCategoryMenuComponent, SearchComponent, ProductDetailsComponent, CartStatusComponent, CartDetailsComponent, CheckoutComponent, SliderComponent, LoginComponent, AuthStatusComponent],
+  declarations: [AppComponent, ProductListComponent, ProductCategoryMenuComponent, SearchComponent, ProductDetailsComponent, CartStatusComponent, CartDetailsComponent, CheckoutComponent, SliderComponent, LoginComponent, AuthStatusComponent, OrderStatusComponent],
   imports: [
     BrowserModule,
     AppRoutingModule,
