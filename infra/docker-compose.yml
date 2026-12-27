@@ -98,6 +98,7 @@ services:
     build: ../auth-service
     container_name: fs-auth-service
     env_file: tracing.env
+    stop_grace_period: 30s
     logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
     ports: ["8091:8091"]
     environment:
@@ -111,6 +112,7 @@ services:
     build: ../product-service
     container_name: fs-product-service
     env_file: tracing.env
+    stop_grace_period: 30s
     logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
     ports: ["8092:8092"]
     environment:
@@ -127,6 +129,7 @@ services:
     build: ../order-service
     container_name: fs-order-service
     env_file: tracing.env
+    stop_grace_period: 30s
     logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
     ports: ["8093:8093"]
     environment:
@@ -146,6 +149,7 @@ services:
     build: ../inventory-service
     container_name: fs-inventory-service
     env_file: tracing.env
+    stop_grace_period: 30s
     logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
     ports: ["8094:8094"]
     environment:
@@ -162,6 +166,7 @@ services:
     build: ../payment-service
     container_name: fs-payment-service
     env_file: tracing.env
+    stop_grace_period: 30s
     logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
     ports: ["8095:8095"]
     environment:
@@ -179,6 +184,7 @@ services:
     build: ../notification-service
     container_name: fs-notification-service
     env_file: tracing.env
+    stop_grace_period: 30s
     logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
     ports: ["8096:8096"]
     environment:
@@ -195,6 +201,7 @@ services:
     build: ../api-gateway
     container_name: fs-api-gateway
     env_file: tracing.env
+    stop_grace_period: 30s
     logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
     ports: ["8000:8000"]
     environment:
