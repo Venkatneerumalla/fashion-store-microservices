@@ -41,6 +41,15 @@ services:
     ports: ["9411:9411"]
     environment:
       JAVA_OPTS: -Xms128m -Xmx256m
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    container_name: fs-prometheus
+    ports: ["9090:9090"]
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=3d
   auth-service:
     build: ../auth-service
     container_name: fs-auth-service

@@ -1,0 +1,14 @@
+global:
+  scrape_interval: 10s
+
+scrape_configs:
+  - job_name: services
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ['api-gateway:8000']
+      - targets: ['auth-service:8091']
+      - targets: ['product-service:8092']
+      - targets: ['order-service:8093']
+      - targets: ['inventory-service:8094']
+      - targets: ['payment-service:8095']
+      - targets: ['notification-service:8096']
