@@ -64,10 +64,42 @@ services:
       - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
     depends_on:
       - prometheus
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.17.0
+    container_name: fs-elasticsearch
+    profiles: ["elk"]
+    ports: ["9200:9200"]
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+    mem_limit: 1g
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.17.0
+    container_name: fs-kibana
+    profiles: ["elk"]
+    ports: ["5601:5601"]
+    environment:
+      ELASTICSEARCH_HOSTS: http://elasticsearch:9200
+      NODE_OPTIONS: --max-old-space-size=512
+    mem_limit: 1g
+  filebeat:
+    image: docker.elastic.co/beats/filebeat:8.17.0
+    container_name: fs-filebeat
+    profiles: ["elk"]
+    user: root
+    command: ["-e", "--strict.perms=false"]
+    volumes:
+      - ./filebeat/filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+    mem_limit: 256m
+
   auth-service:
     build: ../auth-service
     container_name: fs-auth-service
     env_file: tracing.env
+    stop_grace_period: 30s
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
     ports: ["8091:8091"]
     environment:
       DB_URL: "jdbc:mysql://mysql:3306/auth_db?allowPublicKeyRetrieval=true&useSSL=false"
@@ -80,6 +112,8 @@ services:
     build: ../product-service
     container_name: fs-product-service
     env_file: tracing.env
+    stop_grace_period: 30s
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
     ports: ["8092:8092"]
     environment:
       DB_URL: "jdbc:mysql://mysql:3306/product_db?allowPublicKeyRetrieval=true&useSSL=false"
@@ -95,6 +129,8 @@ services:
     build: ../order-service
     container_name: fs-order-service
     env_file: tracing.env
+    stop_grace_period: 30s
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
     ports: ["8093:8093"]
     environment:
       DB_URL: "jdbc:mysql://mysql:3306/order_db?allowPublicKeyRetrieval=true&useSSL=false"
@@ -113,6 +149,8 @@ services:
     build: ../inventory-service
     container_name: fs-inventory-service
     env_file: tracing.env
+    stop_grace_period: 30s
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
     ports: ["8094:8094"]
     environment:
       DB_URL: "jdbc:mysql://mysql:3306/inventory_db?allowPublicKeyRetrieval=true&useSSL=false"
@@ -128,6 +166,8 @@ services:
     build: ../payment-service
     container_name: fs-payment-service
     env_file: tracing.env
+    stop_grace_period: 30s
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
     ports: ["8095:8095"]
     environment:
       DB_URL: "jdbc:mysql://mysql:3306/payment_db?allowPublicKeyRetrieval=true&useSSL=false"
@@ -144,6 +184,8 @@ services:
     build: ../notification-service
     container_name: fs-notification-service
     env_file: tracing.env
+    stop_grace_period: 30s
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
     ports: ["8096:8096"]
     environment:
       DB_URL: "jdbc:mysql://mysql:3306/notification_db?allowPublicKeyRetrieval=true&useSSL=false"
@@ -159,6 +201,8 @@ services:
     build: ../api-gateway
     container_name: fs-api-gateway
     env_file: tracing.env
+    stop_grace_period: 30s
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
     ports: ["8000:8000"]
     environment:
       REDIS_HOST: redis
