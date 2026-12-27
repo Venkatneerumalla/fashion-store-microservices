@@ -22,7 +22,7 @@ public class SecurityConfig {
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(a -> a
                 .requestMatchers("/auth/**", "/.well-known/**", "/error",
-                        "/actuator/health/**", "/actuator/info").permitAll()
+                        "/actuator/health/**", "/actuator/info", "/actuator/prometheus").permitAll()
                 .anyRequest().authenticated());
         return http.build();
     }

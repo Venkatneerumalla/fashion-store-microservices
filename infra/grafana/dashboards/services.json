@@ -1,0 +1,189 @@
+{
+    "refresh":  "10s",
+    "version":  1,
+    "panels":  [
+                   {
+                       "id":  1,
+                       "gridPos":  {
+                                       "y":  0,
+                                       "w":  4,
+                                       "h":  5,
+                                       "x":  0
+                                   },
+                       "targets":  [
+                                       {
+                                           "legendFormat":  "up",
+                                           "expr":  "sum(up{job=\"services\"})",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "type":  "stat",
+                       "title":  "Services up (of 7)"
+                   },
+                   {
+                       "id":  2,
+                       "gridPos":  {
+                                       "y":  0,
+                                       "w":  4,
+                                       "h":  5,
+                                       "x":  4
+                                   },
+                       "targets":  [
+                                       {
+                                           "legendFormat":  "checkouts",
+                                           "expr":  "sum(increase(http_server_requests_seconds_count{application=\"order-service\",uri=\"/api/checkout/purchase\"}[1m]))",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "type":  "stat",
+                       "title":  "Checkout requests per minute"
+                   },
+                   {
+                       "id":  3,
+                       "gridPos":  {
+                                       "y":  0,
+                                       "w":  16,
+                                       "h":  8,
+                                       "x":  8
+                                   },
+                       "targets":  [
+                                       {
+                                           "legendFormat":  "{{application}}",
+                                           "expr":  "sum by (application) (rate(http_server_requests_seconds_count[1m]))",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "Requests per second"
+                   },
+                   {
+                       "id":  4,
+                       "gridPos":  {
+                                       "y":  8,
+                                       "w":  12,
+                                       "h":  8,
+                                       "x":  0
+                                   },
+                       "targets":  [
+                                       {
+                                           "legendFormat":  "{{application}}",
+                                           "expr":  "sum by (application) (rate(http_server_requests_seconds_count{status=~\"5..\"}[1m]))",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "Server errors (5xx) per second"
+                   },
+                   {
+                       "id":  5,
+                       "gridPos":  {
+                                       "y":  8,
+                                       "w":  12,
+                                       "h":  8,
+                                       "x":  12
+                                   },
+                       "targets":  [
+                                       {
+                                           "legendFormat":  "{{application}}",
+                                           "expr":  "sum by (application) (rate(http_server_requests_seconds_sum[1m])) / sum by (application) (rate(http_server_requests_seconds_count[1m]))",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "Average response time (seconds)"
+                   },
+                   {
+                       "id":  6,
+                       "gridPos":  {
+                                       "y":  16,
+                                       "w":  12,
+                                       "h":  8,
+                                       "x":  0
+                                   },
+                       "targets":  [
+                                       {
+                                           "legendFormat":  "{{application}}",
+                                           "expr":  "sum by (application) (jvm_memory_used_bytes{area=\"heap\"})",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "JVM heap used (bytes)"
+                   },
+                   {
+                       "id":  7,
+                       "gridPos":  {
+                                       "y":  16,
+                                       "w":  12,
+                                       "h":  8,
+                                       "x":  12
+                                   },
+                       "targets":  [
+                                       {
+                                           "legendFormat":  "{{application}} {{name}} {{state}}",
+                                           "expr":  "resilience4j_circuitbreaker_state == 1",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "Circuit breaker state (1 = current)"
+                   },
+                   {
+                       "id":  8,
+                       "gridPos":  {
+                                       "y":  24,
+                                       "w":  24,
+                                       "h":  8,
+                                       "x":  0
+                                   },
+                       "targets":  [
+                                       {
+                                           "legendFormat":  "{{application}} {{topic}}",
+                                           "expr":  "max by (application, topic) (kafka_consumer_fetch_manager_records_lag_max)",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "Kafka consumer lag (max)"
+                   }
+               ],
+    "uid":  "fashion-store-overview",
+    "time":  {
+                 "to":  "now",
+                 "from":  "now-30m"
+             },
+    "schemaVersion":  39,
+    "title":  "Fashion Store - Services"
+}

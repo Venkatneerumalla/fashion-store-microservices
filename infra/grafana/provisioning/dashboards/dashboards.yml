@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: fashion-store
+    folder: Fashion Store
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

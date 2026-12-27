@@ -13,12 +13,14 @@ public class OutboxService {
 
     private final OutboxEventRepository outbox;
     private final ObjectMapper mapper;
+    private final CurrentTrace trace;
 
     // Must run inside the transaction that saves the payment.
     @Transactional(propagation = Propagation.MANDATORY)
     public void record(String eventId, String aggregateId, String eventType, String topic, Object event) {
         try {
-            outbox.save(new OutboxEvent(eventId, aggregateId, eventType, topic, mapper.writeValueAsString(event)));
+            outbox.save(new OutboxEvent(eventId, aggregateId, eventType, topic, mapper.writeValueAsString(event))
+                    .withTrace(trace.traceId(), trace.spanId()));
         } catch (JsonProcessingException e) {
             throw new IllegalStateException("Could not serialize " + eventType, e);
         }

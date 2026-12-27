@@ -44,7 +44,7 @@ public class SecurityConfig {
         return http
                 .csrf(ServerHttpSecurity.CsrfSpec::disable)
                 .authorizeExchange(ex -> ex
-                        .pathMatchers("/auth/**", "/actuator/health/**", "/actuator/info").permitAll()
+                        .pathMatchers("/auth/**", "/actuator/health/**", "/actuator/info", "/actuator/prometheus").permitAll()
                         .pathMatchers("/api/checkout/**", "/api/orders/**", "/api/customers/**").authenticated()
                         .pathMatchers(HttpMethod.GET, "/api/**").permitAll()
                         .pathMatchers("/api/**").hasRole("ADMIN")

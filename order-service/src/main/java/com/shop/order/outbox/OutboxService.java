@@ -19,6 +19,7 @@ public class OutboxService {
 
     private final OutboxEventRepository outbox;
     private final ObjectMapper mapper;
+    private final CurrentTrace trace;
 
     // Must run inside the transaction that saves the order.
     @Transactional(propagation = Propagation.MANDATORY)
@@ -36,7 +37,7 @@ public class OutboxService {
                 Instant.now());
         try {
             outbox.save(new OutboxEvent(eventId, String.valueOf(order.getId()), "OrderCreated",
-                    ORDER_CREATED_TOPIC, mapper.writeValueAsString(event)));
+                    ORDER_CREATED_TOPIC, mapper.writeValueAsString(event)).withTrace(trace.traceId(), trace.spanId()));
         } catch (JsonProcessingException e) {
             throw new IllegalStateException("Could not serialize OrderCreated event", e);
         }
