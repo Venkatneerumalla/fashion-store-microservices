@@ -1,0 +1,42 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: common }
+data:
+  JAVA_TOOL_OPTIONS: "-Xms64m -Xmx256m"
+  LOGGING_STRUCTURED_FORMAT_CONSOLE: "ecs"
+  MANAGEMENT_TRACING_SAMPLING_PROBABILITY: "0"   # no Zipkin in the cluster
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: api-gateway-config }
+data:
+  AUTH_URL: "http://auth-service:8091"
+  JWKS_URI: "http://auth-service:8091/.well-known/jwks.json"
+  PRODUCT_URL: "http://product-service:8092"
+  ORDER_URL: "http://order-service:8093"
+  MONOLITH_URL: "http://host.minikube.internal:8085"
+  REDIS_HOST: "redis"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: auth-service-config }
+data:
+  DB_URL: "jdbc:mysql://mysql:3306/auth_db?allowPublicKeyRetrieval=true&useSSL=false"
+  DB_USER: "auth_user"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: product-service-config }
+data:
+  DB_URL: "jdbc:mysql://mysql:3306/product_db?allowPublicKeyRetrieval=true&useSSL=false"
+  DB_USER: "product_user"
+  REDIS_HOST: "redis"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: order-service-config }
+data:
+  DB_URL: "jdbc:mysql://mysql:3306/order_db?allowPublicKeyRetrieval=true&useSSL=false"
+  DB_USER: "order_user"
+  KAFKA_BOOTSTRAP: "kafka:29092"
+  PRODUCT_URL: "http://product-service:8092"

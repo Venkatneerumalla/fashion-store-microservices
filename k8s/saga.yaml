@@ -1,0 +1,119 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: inventory-service }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: inventory-service } }
+  template:
+    metadata: { labels: { app: inventory-service } }
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: inventory-service
+          image: fashion-store/inventory-service:day9
+          imagePullPolicy: Never
+          ports: [ { containerPort: 8094 } ]
+          envFrom:
+            - configMapRef: { name: common }
+            - configMapRef: { name: inventory-service-config }
+            - secretRef: { name: inventory-service-db, optional: true }
+          startupProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8094 }
+            periodSeconds: 5
+            failureThreshold: 48
+          livenessProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8094 }
+            periodSeconds: 10
+            timeoutSeconds: 3
+          readinessProbe:
+            httpGet: { path: /actuator/health/readiness, port: 8094 }
+            periodSeconds: 5
+            timeoutSeconds: 3
+          resources:
+            requests: { memory: 320Mi, cpu: 100m }
+            limits: { memory: 640Mi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: inventory-service }
+spec: { selector: { app: inventory-service }, ports: [ { port: 8094 } ] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: payment-service }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: payment-service } }
+  template:
+    metadata: { labels: { app: payment-service } }
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: payment-service
+          image: fashion-store/payment-service:day9
+          imagePullPolicy: Never
+          ports: [ { containerPort: 8095 } ]
+          envFrom:
+            - configMapRef: { name: common }
+            - configMapRef: { name: payment-service-config }
+            - secretRef: { name: payment-service-db, optional: true }
+          startupProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8095 }
+            periodSeconds: 5
+            failureThreshold: 48
+          livenessProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8095 }
+            periodSeconds: 10
+            timeoutSeconds: 3
+          readinessProbe:
+            httpGet: { path: /actuator/health/readiness, port: 8095 }
+            periodSeconds: 5
+            timeoutSeconds: 3
+          resources:
+            requests: { memory: 320Mi, cpu: 100m }
+            limits: { memory: 640Mi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: payment-service }
+spec: { selector: { app: payment-service }, ports: [ { port: 8095 } ] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: notification-service }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: notification-service } }
+  template:
+    metadata: { labels: { app: notification-service } }
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: notification-service
+          image: fashion-store/notification-service:day9
+          imagePullPolicy: Never
+          ports: [ { containerPort: 8096 } ]
+          envFrom:
+            - configMapRef: { name: common }
+            - configMapRef: { name: notification-service-config }
+            - secretRef: { name: notification-service-db, optional: true }
+          startupProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8096 }
+            periodSeconds: 5
+            failureThreshold: 48
+          livenessProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8096 }
+            periodSeconds: 10
+            timeoutSeconds: 3
+          readinessProbe:
+            httpGet: { path: /actuator/health/readiness, port: 8096 }
+            periodSeconds: 5
+            timeoutSeconds: 3
+          resources:
+            requests: { memory: 320Mi, cpu: 100m }
+            limits: { memory: 640Mi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: notification-service }
+spec: { selector: { app: notification-service }, ports: [ { port: 8096 } ] }
