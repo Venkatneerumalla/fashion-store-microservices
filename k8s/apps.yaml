@@ -1,0 +1,159 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: auth-service }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: auth-service } }
+  template:
+    metadata: { labels: { app: auth-service } }
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: auth-service
+          image: fashion-store/auth-service:day9
+          imagePullPolicy: Never
+          ports: [ { containerPort: 8091 } ]
+          envFrom:
+            - configMapRef: { name: common }
+            - configMapRef: { name: auth-service-config }
+            - secretRef: { name: auth-service-db, optional: true }
+          startupProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8091 }
+            periodSeconds: 5
+            failureThreshold: 48
+          livenessProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8091 }
+            periodSeconds: 10
+            timeoutSeconds: 3
+          readinessProbe:
+            httpGet: { path: /actuator/health/readiness, port: 8091 }
+            periodSeconds: 5
+            timeoutSeconds: 3
+          resources:
+            requests: { memory: 320Mi, cpu: 100m }
+            limits: { memory: 640Mi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: auth-service }
+spec: { selector: { app: auth-service }, ports: [ { port: 8091 } ] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: product-service }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: product-service } }
+  template:
+    metadata: { labels: { app: product-service } }
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: product-service
+          image: fashion-store/product-service:day9
+          imagePullPolicy: Never
+          ports: [ { containerPort: 8092 } ]
+          envFrom:
+            - configMapRef: { name: common }
+            - configMapRef: { name: product-service-config }
+            - secretRef: { name: product-service-db, optional: true }
+          startupProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8092 }
+            periodSeconds: 5
+            failureThreshold: 48
+          livenessProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8092 }
+            periodSeconds: 10
+            timeoutSeconds: 3
+          readinessProbe:
+            httpGet: { path: /actuator/health/readiness, port: 8092 }
+            periodSeconds: 5
+            timeoutSeconds: 3
+          resources:
+            requests: { memory: 320Mi, cpu: 100m }
+            limits: { memory: 640Mi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: product-service }
+spec: { selector: { app: product-service }, ports: [ { port: 8092 } ] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: order-service }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: order-service } }
+  template:
+    metadata: { labels: { app: order-service } }
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: order-service
+          image: fashion-store/order-service:day9
+          imagePullPolicy: Never
+          ports: [ { containerPort: 8093 } ]
+          envFrom:
+            - configMapRef: { name: common }
+            - configMapRef: { name: order-service-config }
+            - secretRef: { name: order-service-db, optional: true }
+          startupProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8093 }
+            periodSeconds: 5
+            failureThreshold: 48
+          livenessProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8093 }
+            periodSeconds: 10
+            timeoutSeconds: 3
+          readinessProbe:
+            httpGet: { path: /actuator/health/readiness, port: 8093 }
+            periodSeconds: 5
+            timeoutSeconds: 3
+          resources:
+            requests: { memory: 320Mi, cpu: 100m }
+            limits: { memory: 640Mi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: order-service }
+spec: { selector: { app: order-service }, ports: [ { port: 8093 } ] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: api-gateway }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: api-gateway } }
+  template:
+    metadata: { labels: { app: api-gateway } }
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: api-gateway
+          image: fashion-store/api-gateway:day9
+          imagePullPolicy: Never
+          ports: [ { containerPort: 8000 } ]
+          envFrom:
+            - configMapRef: { name: common }
+            - configMapRef: { name: api-gateway-config }
+            - secretRef: { name: api-gateway-db, optional: true }
+          startupProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8000 }
+            periodSeconds: 5
+            failureThreshold: 48
+          livenessProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8000 }
+            periodSeconds: 10
+            timeoutSeconds: 3
+          readinessProbe:
+            httpGet: { path: /actuator/health/readiness, port: 8000 }
+            periodSeconds: 5
+            timeoutSeconds: 3
+          resources:
+            requests: { memory: 320Mi, cpu: 100m }
+            limits: { memory: 640Mi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: api-gateway }
+spec: { selector: { app: api-gateway }, ports: [ { port: 8000 } ] }
