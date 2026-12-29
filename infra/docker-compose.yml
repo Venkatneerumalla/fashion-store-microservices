@@ -4,13 +4,13 @@ services:
     image: mysql:8.4
     container_name: fs-mysql
     environment:
-      MYSQL_ROOT_PASSWORD: root   # local development only
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}   # local development only
       MYSQL_DATABASE: ecommerce-db
     ports: ["3307:3306"]
     volumes:
       - mysql-data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-proot"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-p${MYSQL_ROOT_PASSWORD}"]
       interval: 10s
       timeout: 5s
       retries: 12
@@ -56,7 +56,7 @@ services:
     ports: ["3000:3000"]
     environment:
       GF_SECURITY_ADMIN_USER: admin
-      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
       GF_USERS_ALLOW_SIGN_UP: "false"
       GF_ANALYTICS_REPORTING_ENABLED: "false"
     volumes:
@@ -104,7 +104,7 @@ services:
     environment:
       DB_URL: "jdbc:mysql://mysql:3306/auth_db?allowPublicKeyRetrieval=true&useSSL=false"
       DB_USER: auth_user
-      DB_PASSWORD: auth_pass
+      DB_PASSWORD: ${AUTH_DB_PASSWORD}
     depends_on:
       mysql:
         condition: service_healthy
@@ -118,7 +118,7 @@ services:
     environment:
       DB_URL: "jdbc:mysql://mysql:3306/product_db?allowPublicKeyRetrieval=true&useSSL=false"
       DB_USER: product_user
-      DB_PASSWORD: product_pass
+      DB_PASSWORD: ${PRODUCT_DB_PASSWORD}
       REDIS_HOST: redis
     depends_on:
       mysql:
@@ -135,7 +135,7 @@ services:
     environment:
       DB_URL: "jdbc:mysql://mysql:3306/order_db?allowPublicKeyRetrieval=true&useSSL=false"
       DB_USER: order_user
-      DB_PASSWORD: order_pass
+      DB_PASSWORD: ${ORDER_DB_PASSWORD}
       PRODUCT_URL: http://product-service:8092
       KAFKA_BOOTSTRAP: kafka:29092
     depends_on:
@@ -155,7 +155,7 @@ services:
     environment:
       DB_URL: "jdbc:mysql://mysql:3306/inventory_db?allowPublicKeyRetrieval=true&useSSL=false"
       DB_USER: inventory_user
-      DB_PASSWORD: inventory_pass
+      DB_PASSWORD: ${INVENTORY_DB_PASSWORD}
       KAFKA_BOOTSTRAP: kafka:29092
     depends_on:
       mysql:
@@ -172,7 +172,7 @@ services:
     environment:
       DB_URL: "jdbc:mysql://mysql:3306/payment_db?allowPublicKeyRetrieval=true&useSSL=false"
       DB_USER: payment_user
-      DB_PASSWORD: payment_pass
+      DB_PASSWORD: ${PAYMENT_DB_PASSWORD}
       KAFKA_BOOTSTRAP: kafka:29092
       PAYMENT_FORCE_FAILURE: "false"
     depends_on:
@@ -190,7 +190,7 @@ services:
     environment:
       DB_URL: "jdbc:mysql://mysql:3306/notification_db?allowPublicKeyRetrieval=true&useSSL=false"
       DB_USER: notification_user
-      DB_PASSWORD: notification_pass
+      DB_PASSWORD: ${NOTIFICATION_DB_PASSWORD}
       KAFKA_BOOTSTRAP: kafka:29092
     depends_on:
       mysql:
